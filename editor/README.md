@@ -1,10 +1,12 @@
 # Pdf Signature Set
 
-![Package logo](https://github.com/Rahulchaube1/blyx-pdf-signature-set/raw/v0.1.1/editor/icon.png)
+![Southern ground hornbill](https://github.com/Rahulchaube1/blyx-pdf-signature-set/raw/v0.1.2/editor/icon.png)
 
 Collect signature fields for a PDF packet and prevent flattening while fields remain empty.
 
-Document production and accessibility · framework · 0.1.1
+Document production and accessibility · framework · 0.1.2
+
+Framework bird: Southern ground hornbill.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo pdf_signature_set@0.1.1
+nest demo pdf_signature_set@0.1.2
 blyxc native-run pdf_signature_set-demo/main.blyx
 ```
 
-Install with `nest add pdf_signature_set@0.1.1` and import `vendor::pdf_signature_set::pdf_signature_set`.
+Install with `nest add pdf_signature_set@0.1.2` and import `vendor::pdf_signature_set::pdf_signature_set`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

@@ -2,7 +2,7 @@
   "name": "blyx-pdf-signature-set",
   "displayName": "Pdf Signature Set for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Collect signature fields for a PDF packet and prevent flattening while fields remain empty.",
   "license": "MIT",
   "engines": {
