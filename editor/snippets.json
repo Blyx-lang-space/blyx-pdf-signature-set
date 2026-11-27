@@ -1,0 +1,27 @@
+{
+  "pdf_signature_set_start": {
+    "prefix": "pdf_signature_set_start",
+    "body": "pdf_signature_set_start()",
+    "description": "Pdf Signature Set \u00b7 Collect signature fields for a PDF packet and prevent flattening while fields remain empty."
+  },
+  "pdf_signature_set_step": {
+    "prefix": "pdf_signature_set_step",
+    "body": "pdf_signature_set_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Pdf Signature Set \u00b7 Collect signature fields for a PDF packet and prevent flattening while fields remain empty."
+  },
+  "pdf_signature_set_command": {
+    "prefix": "pdf_signature_set_command",
+    "body": "pdf_signature_set_command(${1:snapshot})",
+    "description": "Pdf Signature Set \u00b7 Collect signature fields for a PDF packet and prevent flattening while fields remain empty."
+  },
+  "pdf_signature_set_replay": {
+    "prefix": "pdf_signature_set_replay",
+    "body": "pdf_signature_set_replay(${1:events}, ${2:values})",
+    "description": "Pdf Signature Set \u00b7 Collect signature fields for a PDF packet and prevent flattening while fields remain empty."
+  },
+  "Import pdf_signature_set": {
+    "prefix": "use_pdf_signature_set",
+    "body": "use vendor::pdf_signature_set::pdf_signature_set;",
+    "description": "Import the installed Pdf Signature Set module"
+  }
+}
