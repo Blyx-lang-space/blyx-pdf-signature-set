@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use pdf_signature_set;
+
+pub fn pdf_signature_set_verify_install() -> i64 {
+    let mut state = pdf_signature_set_start();
+    state = pdf_signature_set_step(state, "fields", 3.0);
+    if (pdf_signature_set_command(state)) != "request_fields" { return 1; }
+    state = pdf_signature_set_step(state, "signed", 2.0);
+    if (pdf_signature_set_command(state)) != "mark_fields" { return 2; }
+    state = pdf_signature_set_step(state, "flatten", 0.0);
+    if (pdf_signature_set_command(state)) != "reject" { return 3; }
+    state = pdf_signature_set_step(state, "signed", 1.0);
+    if (pdf_signature_set_command(state)) != "lock_fields" { return 4; }
+    state = pdf_signature_set_step(state, "flatten", 0.0);
+    if (pdf_signature_set_command(state)) != "export_pdf" { return 5; }
+    if (len(pdf_signature_set_step([], "bad", 0.0))) != 0 { return 6; }
+    if (pdf_signature_set_command(pdf_signature_set_step(pdf_signature_set_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(pdf_signature_set_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "fields");
+    events = args_push(events, "signed");
+    events = args_push(events, "signed");
+    events = args_push(events, "flatten");
+    if (pdf_signature_set_command(pdf_signature_set_replay(events, [3, 2, 1, 0]))) != "export_pdf" { return 9; }
+    let branch_0 = pdf_signature_set_step([0, 0, 0], "fields", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && pdf_signature_set_command(branch_0) == "request_fields") != true { return 10; }
+    let branch_1 = pdf_signature_set_step([1, 2, 0], "signed", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && pdf_signature_set_command(branch_1) == "mark_fields") != true { return 11; }
+    let branch_2 = pdf_signature_set_step([1, 0, 0], "signed", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && pdf_signature_set_command(branch_2) == "lock_fields") != true { return 12; }
+    let branch_3 = pdf_signature_set_step([2, 0, 0], "flatten", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && pdf_signature_set_command(branch_3) == "export_pdf") != true { return 13; }
+    let branch_4 = pdf_signature_set_step([2, 0, 0], "amend", 1.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && pdf_signature_set_command(branch_4) == "unlock_fields") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn pdf_signature_set_check_name(code: i64) -> str {
+    if code == 1 { return "fields 3.0: request_fields"; }
+    if code == 2 { return "signed 2.0: mark_fields"; }
+    if code == 3 { return "flatten 0.0: reject"; }
+    if code == 4 { return "signed 1.0: lock_fields"; }
+    if code == 5 { return "flatten 0.0: export_pdf"; }
+    if code == 6 { return "len(pdf_signature_set_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "pdf_signature_set_command(pdf_signature_set_step(pdf_signature_set_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(pdf_signature_set_replay(args_new(), [1]))"; }
+    if code == 9 { return "pdf_signature_set_command(pdf_signature_set_replay(events, [3, 2, 1, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && pdf_signature_set_command(branch_0) == \"request_fields\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && pdf_signature_set_command(branch_1) == \"mark_fields\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && pdf_signature_set_command(branch_2) == \"lock_fields\""; }
+    if code == 13 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && pdf_signature_set_command(branch_3) == \"export_pdf\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && pdf_signature_set_command(branch_4) == \"unlock_fields\""; }
+    ""
+}

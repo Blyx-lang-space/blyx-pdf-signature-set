@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = pdf_signature_set_verify_install();
+    if failed != 0 {
+        stderr_line("pdf_signature_set: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(pdf_signature_set_check_name(failed));
+        process_exit(1);
+    }
+    println!("pdf_signature_set: installation checks passed");
+}
